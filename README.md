@@ -4,6 +4,9 @@ A desktop **app launcher / hub** built with [Tauri v2](https://v2.tauri.app) —
 native window that lists all of your programs (terminal commands, scripts, web
 apps), launches and stops them with one click, and shows a detail page per app.
 
+![AppHub list view](screenshots/list.png)
+![AppHub app detail view](screenshots/detail.png)
+
 ## Features
 
 - **App list** with live status dots (green = running), A–Z / Z–A sort, and a
