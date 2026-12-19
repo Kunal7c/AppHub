@@ -31,7 +31,8 @@ Everything AppHub stores lives in `~/.apphub/`:
 
 Requires [Rust](https://rustup.rs), Node, pnpm, and the
 [Tauri v2 Linux prerequisites](https://v2.tauri.app/start/prerequisites/)
-(webkit2gtk, librsvg).
+(webkit2gtk, librsvg) — see [requirements.txt](requirements.txt) for the full
+package list.
 
 ```bash
 pnpm install
@@ -49,8 +50,7 @@ The built binary lands in `src-tauri/target/release/` (and bundled packages in
 - **Frontend:** vanilla TypeScript + Vite, hand-written CSS (dark theme, pink
   accents). No React.
 
-See [spec.md](spec.md) for the full design and [ADD-APP.md](ADD-APP.md) for the
-`apps.json` entry format.
+See [ADD-APP.md](ADD-APP.md) for the `apps.json` entry format.
 
 ## License
 

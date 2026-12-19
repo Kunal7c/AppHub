@@ -1,0 +1,19 @@
+# AppHub — build & run requirements
+# (AppHub is Rust + Node, not Python — this is the toolchain list, requirements.txt-style)
+
+## Toolchain
+- Rust (via rustup) — backend
+- Node.js + pnpm — frontend
+
+## System libraries (Tauri v2 on Linux)
+Arch / CachyOS:
+  webkit2gtk-4.1  base-devel  librsvg
+
+Debian / Ubuntu:
+  libwebkit2gtk-4.1-dev  build-essential  librsvg2-dev  libxdo-dev
+  libssl-dev  libayatana-appindicator3-dev
+
+## Build
+  pnpm install
+  pnpm tauri dev      # develop
+  pnpm tauri build    # release executable (src-tauri/target/release/)
