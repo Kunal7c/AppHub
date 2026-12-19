@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=AppHub
+Comment=Local app hub — start, stop and manage your apps
+Exec=~/Pi/AppHub/src-tauri/target/release/apphub
+Icon=~/Pi/AppHub/src-tauri/icons/icon.png
+Type=Application
+Terminal=false
+Categories=Utility;

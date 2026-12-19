@@ -1,0 +1,542 @@
+/* AppHub — dark background, pink accents, system sans. */
+
+:root {
+  --bg: #141419;
+  --bg-raised: #1d1d24;
+  --bg-hover: #26262f;
+  --border: #2e2e39;
+  --text: #ececf1;
+  --text-dim: #9a9aa8;
+  --pink: #f472b6;
+  --pink-strong: #ec4899;
+  --pink-soft: rgba(244, 114, 182, 0.14);
+  --green: #4ade80;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Menu bar ─────────────────────────────────────────────── */
+
+.menu-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.menu-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.menu-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.btn:active {
+  background: var(--pink-soft);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--pink-strong);
+  border-color: var(--pink-strong);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+
+.btn-danger {
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #f87171;
+}
+
+.btn-danger:hover {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+}
+
+.btn-small {
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* ── Rows ──────────────────────────────────────────────────── */
+
+.rows {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.app-row:hover {
+  background: var(--bg-hover);
+  border-color: var(--pink);
+}
+
+.app-row:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.status-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4b4b57;
+  transition: background-color 0.2s ease;
+}
+
+.status-dot.running {
+  background: var(--green);
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+}
+
+.app-name {
+  font-weight: 500;
+}
+
+.app-url {
+  flex: none;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.app-url:hover {
+  color: var(--pink);
+}
+
+.app-desc {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-stop-btn {
+  flex: none;
+  margin-left: auto;
+  padding: 5px 14px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.15s ease, border-color 0.15s ease,
+    background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-row:hover .run-stop-btn,
+.app-row:focus-within .run-stop-btn {
+  opacity: 1;
+}
+
+/* ── Add form ──────────────────────────────────────────────── */
+
+.add-form {
+  border-top: 1px solid var(--border);
+  background: var(--bg-raised);
+  padding: 16px 20px 20px;
+}
+
+.add-form h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.form-grid label,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.form-grid input,
+.form-grid textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  resize: vertical;
+}
+
+.form-grid input:focus-visible,
+.form-grid textarea:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+  border-color: var(--pink);
+}
+
+.field.screenshots {
+  grid-column: 1 / -1;
+}
+
+.shots-picker {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.shots-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.shot-chip button {
+  font: inherit;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.shot-chip button:hover {
+  color: var(--pink);
+}
+
+.form-error {
+  margin: 10px 0 0;
+  color: #f87171;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ── Empty state ───────────────────────────────────────────── */
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+/* ── App detail ─────────────────────────────────────── */
+
+#list-view {
+  display: contents;
+}
+
+.app-detail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-bar {
+  padding: 14px 20px 0;
+}
+
+.detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-name {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.detail-shots {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.detail-shots:empty {
+  display: none;
+}
+
+.detail-shots img {
+  flex: none;
+  height: 160px;
+  width: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.detail-desc {
+  margin: 0;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+}
+
+#d-url {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: var(--pink);
+  cursor: pointer;
+  word-break: break-all;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.detail-actions .btn {
+  min-width: 96px;
+}
+
+.detail-actions-spacer {
+  flex: 1;
+}
+
+/* ── Config form ───────────────────────────────────────── */
+
+.config-form {
+  border-top: 1px solid var(--border);
+  background: var(--bg-raised);
+  padding: 16px 20px 20px;
+}
+
+.config-form h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.config-form .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.config-form .form-grid input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+}
+
+.config-form .form-grid input:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+  border-color: var(--pink);
+}
+
+.env-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 10px;
+}
+
+.env-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.env-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 8px;
+}
+
+.env-row input:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+  border-color: var(--pink);
+}
+
+.env-row-remove {
+  flex: none;
+  font: inherit;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.env-row-remove:hover {
+  color: var(--pink);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Confirm modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-overlay[hidden] {
+  display: none;
+}
+.modal-box {
+  background: var(--bg, #1a1a2e);
+  border: 1px solid var(--border, #333);
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+.modal-text {
+  margin: 0 0 20px;
+  line-height: 1.5;
+  color: var(--text, #eee);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
